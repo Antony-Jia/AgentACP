@@ -1,0 +1,22 @@
+services:
+  agent-acp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      DATA_DIR: "/data"
+      DATABASE_PATH: "/data/agent-acp.sqlite"
+      WORKSPACE_ROOT: "/workspace"
+      CODEX_ACP_COMMAND: "npx"
+      CODEX_ACP_ARGS: "[\"@zed-industries/codex-acp\"]"
+      CLAUDE_ACP_COMMAND: "claude-agent-acp"
+      CLAUDE_ACP_ARGS: "[]"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      OPENAI_MODEL: "${OPENAI_MODEL:-gpt-4.1}"
+    volumes:
+      - ./data/docker:/data
+      - ./data/workspaces:/workspace

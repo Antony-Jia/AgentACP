@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+*.log
+.env
+.env.*
+data
+apps/server/public
+apps/web/dist
+claude-agent-acp
+codex-acp
